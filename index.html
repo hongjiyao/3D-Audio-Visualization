@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>音乐3D可视化</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="controls">
+        <h1>音乐3D可视化</h1>
+        <div class="control-group">
+            <label for="audioFile">选择音频文件:</label>
+            <input type="file" id="audioFile" accept="audio/*">
+        </div>
+        <div class="control-group">
+            <label for="visualizerMode">可视化模式:</label>
+            <select id="visualizerMode">
+                <option value="circular">环形频谱</option>
+                <option value="sphere">动态球体</option>
+                <option value="particles">粒子系统</option>
+                <option value="wave">波浪频谱</option>
+                <option value="cubes">立方矩阵</option>
+                <option value="ringwave">环形波浪</option>
+                <option value="galaxy">星系粒子</option>
+
+                <option value="polyhedra">多面体频谱</option>
+                <option value="tunnel">环形隧道</option>
+            </select>
+        </div>
+        
+
+        <div class="control-group">
+            <label>
+                <input type="checkbox" id="cameraRotate" checked>
+                自动旋转相机
+            </label>
+        </div>
+        <div class="control-group">
+            <label>
+                <input type="checkbox" id="showParticles" checked>
+                显示背景粒子
+            </label>
+        </div>
+        <div class="control-group">
+            <label>
+                <input type="checkbox" id="showShadows" checked>
+                启用阴影
+            </label>
+        </div>
+        <div class="control-group">
+            <label for="cameraSpeed">相机速度:</label>
+            <input type="range" id="cameraSpeed" min="0.1" max="1.0" step="0.1" value="0.3">
+        </div>
+        <div class="control-group">
+            <label for="cameraDistance">相机距离:</label>
+            <input type="range" id="cameraDistance" min="20" max="150" step="1" value="60">
+        </div>
+        <div class="control-group">
+            <label>
+                <input type="checkbox" id="showGlow" checked>
+                显示光晕效果
+            </label>
+        </div>
+        <div class="control-group">
+            <label>
+                <input type="checkbox" id="showRipple" checked>
+                显示波纹效果
+            </label>
+        </div>
+        <div class="control-group">
+            <label>
+                <input type="checkbox" id="showPulse" checked>
+                显示脉冲效果
+            </label>
+        </div>
+        <div class="control-group">
+            <button id="playBtn">播放</button>
+            <button id="pauseBtn">暂停</button>
+            <button id="stopBtn">停止</button>
+        </div>
+        <div class="info">
+            <p>状态: <span id="status">等待选择文件</span></p>
+        </div>
+    </div>
+    <canvas id="visualizer"></canvas>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
+    <script src="visualizer_final.js"></script>
+</body>
+</html>
